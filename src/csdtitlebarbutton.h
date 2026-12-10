@@ -1,5 +1,7 @@
 #pragma once
 
+#include <utils/theme/theme.h>
+
 #include <QPushButton>
 
 namespace CSD {
@@ -28,19 +30,24 @@ public:
     void setFader(double value);
     QColor hoverColor() const;
     void setHoverColor(QColor hoverColor);
+    QColor accentColor() const;
+    void setAccentColor(QColor accentColor);
     bool keepDown() const;
     void setKeepDown(bool keepDown);
 
 protected:
     bool event(QEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
-    void enterEvent(QEvent *event) override;
+    void enterEvent(QEnterEvent *event) override;
     void leaveEvent(QEvent *event) override;
 
 private:
     Role m_role;
     double m_fader = 0.0;
-    QColor m_hoverColor = QColor(62, 68, 81);
+    QColor m_hoverColor =
+        Utils::creatorColor(Utils::Theme::FancyToolButtonHoverColor);
+    QColor m_accentColor =
+        Utils::creatorColor(Utils::Theme::FancyToolButtonHighlightColor);
     bool m_keepDown = false;
 };
 

@@ -5,8 +5,6 @@
 #include <QWidget>
 #include <QWindow>
 
-#include <qpa/qplatformnativeinterface.h>
-
 namespace CSD::Internal {
 
 Win32ClientSideDecorationFilter::HWNDData::HWNDData(
@@ -45,7 +43,7 @@ bool Win32ClientSideDecorationFilter::eventFilter(QObject *watched,
 bool Win32ClientSideDecorationFilter::nativeEventFilter(
     [[maybe_unused]] const QByteArray &eventType,
     void *message,
-    long *result) {
+    qintptr *result) {
     auto msg = static_cast<MSG *>(message);
     if (msg->hwnd == nullptr) {
         return false;

@@ -42,7 +42,7 @@ public:
     bool eventFilter(QObject *watched, QEvent *event) override;
     bool nativeEventFilter(const QByteArray &eventType,
                            void *message,
-                           long *result) override;
+                           qintptr *result) override;
     void apply(QWidget *widget,
                std::function<bool()> isCaptionHovered,
                std::function<void()> onActivationChanged,

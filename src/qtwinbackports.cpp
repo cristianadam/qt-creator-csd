@@ -1,5 +1,7 @@
 #include "qtwinbackports.h"
 
+#include <memory>
+
 namespace CSD::QtWinBackports {
 
 template <typename Int> static inline Int pad4(Int v) {
@@ -36,11 +38,11 @@ static inline void initBitMapInfo(int width,
     memset(bmi->bmiColors, 0, sizeof(bmi->bmiColors));
 }
 
-static inline uchar *getDiBits(
+static inline unsigned char *getDiBits(
     HDC hdc, HBITMAP bitmap, int width, int height, bool topToBottom = true) {
     BITMAPINFO bmi;
     initBitMapInfo(width, height, topToBottom, BI_RGB, 32u, &bmi);
-    uchar *result = new uchar[bmi.bmiHeader.biSizeImage];
+    unsigned char *result = new unsigned char[bmi.bmiHeader.biSizeImage];
     if (!GetDIBits(
             hdc, bitmap, 0, UINT(height), result, &bmi, DIB_RGB_COLORS)) {
         delete[] result;
@@ -56,10 +58,10 @@ qt_imageFromWinIconHBITMAP(HDC hdc, HBITMAP bitmap, int w, int h) {
     QImage image(w, h, QImage::Format_ARGB32_Premultiplied);
     if (image.isNull())
         return image;
-    QScopedArrayPointer<uchar> data(getDiBits(hdc, bitmap, w, h, true));
-    if (data.isNull())
+    std::unique_ptr<unsigned char[]> data(getDiBits(hdc, bitmap, w, h, true));
+    if (!data)
         return QImage();
-    memcpy(image.bits(), data.data(), size_t(image.sizeInBytes()));
+    memcpy(image.bits(), data.get(), size_t(image.sizeInBytes()));
     return image;
 }
 

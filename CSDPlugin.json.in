@@ -1,0 +1,22 @@
+{
+    "Id" : "csd",
+    "Name" : "CSD",
+    "Version" : "${IDE_VERSION}",
+    "CompatVersion" : "${IDE_VERSION_COMPAT}",
+    "Vendor" : "Cristian Adam",
+    "VendorId" : "cristianadam",
+    "Copyright" : "(C) 2019 Andreas Schulz, (C) 2026 Cristian Adam, ${IDE_COPYRIGHT}",
+    "License" : "MIT",
+    "Description" : "Client-side decorated unified title-/toolbar for Qt Creator.",
+    "LongDescription" : ${LONG_DESCRIPTION},
+    "Url" : "https://github.com/cristianadam/qt-creator-csd",
+    "DocumentationUrl" : "",
+    "Arguments" : [
+        {
+            "Name" : "-csd-color",
+            "Parameter" : "color",
+            "Description" : "Set the title bar color for this session (e.g. #282c34)"
+        }
+    ],
+    ${IDE_PLUGIN_DEPENDENCIES}
+}

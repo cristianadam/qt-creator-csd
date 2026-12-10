@@ -2,7 +2,6 @@
 
 #include "csdtitlebar.h"
 
-#include <utils/icon.h>
 #include <utils/stylehelper.h>
 
 #include <QEvent>
@@ -43,6 +42,14 @@ QColor TitleBarButton::hoverColor() const {
 
 void TitleBarButton::setHoverColor(QColor hoverColor) {
     this->m_hoverColor = std::move(hoverColor);
+}
+
+QColor TitleBarButton::accentColor() const {
+    return this->m_accentColor;
+}
+
+void TitleBarButton::setAccentColor(QColor accentColor) {
+    this->m_accentColor = std::move(accentColor);
 }
 
 bool TitleBarButton::keepDown() const {
@@ -92,11 +99,14 @@ void TitleBarButton::paintEvent([[maybe_unused]] QPaintEvent *event) {
     styleOptionButton.iconSize = this->iconSize();
 
     const auto hoverColor = [titleBar, this]() -> QColor {
-        auto col = this->m_role == Role::Close ? QColor(232, 17, 35, 229)
-                                               : this->m_hoverColor;
-        if (!this->m_keepDown) {
-            col.setAlpha(static_cast<int>(this->m_fader * col.alpha()));
-        }
+        // The close button hover uses the theme's danger color, following the
+        // Windows convention of a red close hover.
+        auto col = this->m_role == Role::Close
+                       ? Utils::creatorColor(Utils::Theme::TextColorError)
+                       : this->m_hoverColor;
+        // The background highlight is a pure hover effect; the active/keepDown
+        // state is indicated by the bottom accent border only.
+        col.setAlpha(static_cast<int>(this->m_fader * col.alpha()));
 
         bool isMacCaptionStyle =
             titleBar->captionButtonStyle() == CaptionButtonStyle::mac;
@@ -168,20 +178,21 @@ void TitleBarButton::paintEvent([[maybe_unused]] QPaintEvent *event) {
         QRect iconRect(0, 0, this->width() - 12, this->height() - 12);
         iconRect.moveCenter(this->rect().center());
         Utils::StyleHelper::drawIconWithShadow(
-            this->icon(), iconRect, &stylePainter, iconMode);
+            this->icon(), iconRect, &stylePainter, iconMode, QIcon::Off);
 
         if (this->m_keepDown) {
             stylePainter.setOpacity(1.0);
+            // Active mode buttons get an accent border at the bottom (like
+            // the real Qt Creator mode selector), not a marked background.
             QRect accentRect = this->rect();
-            accentRect.setHeight(1);
-            stylePainter.fillRect(
-                accentRect,
-                Utils::creatorTheme()->color(Utils::Theme::IconsBaseColor));
+            accentRect.setHeight(2);
+            accentRect.moveTop(this->height() - 2);
+            stylePainter.fillRect(accentRect, this->accentColor());
         }
     }
 }
 
-void TitleBarButton::enterEvent(QEvent *event) {
+void TitleBarButton::enterEvent(QEnterEvent *event) {
     QPushButton::enterEvent(event);
     static_cast<TitleBar *>(this->parent())->triggerCaptionRepaint();
 }
