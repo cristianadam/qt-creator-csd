@@ -24,6 +24,7 @@ class QMenuBar;
 
 namespace CSD {
 
+class TargetSelector;
 class TitleBarButton;
 
 class TitleBar : public QWidget {
@@ -46,6 +47,8 @@ private:
     QMenuBar *m_menuBar;
     QWidget *m_leftMargin;
     QLabel *m_titleLabel;
+    TargetSelector *m_targetSelector = nullptr;
+    QWidget *m_targetSelectorSpacing = nullptr;
     CaptionButtonStyle m_captionButtonStyle;
     TitleBarButton *m_buttonCaptionIcon;
     TitleBarButton *m_buttonRun;

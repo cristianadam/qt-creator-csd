@@ -200,6 +200,8 @@ private:
                    Tr::tr("Application icon"));
         addToGroup(titleGroup, TitleBarItem::WindowTitle,
                    Tr::tr("Window title"));
+        addToGroup(titleGroup, TitleBarItem::TargetSelector,
+                   Tr::tr("Current target selector"));
 
         GroupItem *buttonGroup = addGroup(Tr::tr("Buttons"));
         addToGroup(buttonGroup, TitleBarItem::RunButton, Tr::tr("Run button"));
@@ -304,6 +306,8 @@ CSDSettings::CSDSettings(QObject *parent)
                           Tr::tr("Application icon"));
     setupVisibilityAspect(&m_showWindowTitle, "ShowWindowTitle",
                           Tr::tr("Window title"));
+    setupVisibilityAspect(&m_showTargetSelector, "ShowTargetSelector",
+                          Tr::tr("Current target selector"));
     setupVisibilityAspect(&m_showRunButton, "ShowRunButton",
                           Tr::tr("Run button"));
     setupVisibilityAspect(&m_showDebugButton, "ShowDebugButton",
@@ -402,6 +406,8 @@ Utils::BoolAspect *CSDSettings::itemAspect(TitleBarItem item)
         return &m_showCaptionIcon;
     case TitleBarItem::WindowTitle:
         return &m_showWindowTitle;
+    case TitleBarItem::TargetSelector:
+        return &m_showTargetSelector;
     case TitleBarItem::RunButton:
         return &m_showRunButton;
     case TitleBarItem::DebugButton:

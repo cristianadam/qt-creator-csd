@@ -56,6 +56,7 @@ private:
 
     Utils::BoolAspect m_showCaptionIcon{this};
     Utils::BoolAspect m_showWindowTitle{this};
+    Utils::BoolAspect m_showTargetSelector{this};
     Utils::BoolAspect m_showRunButton{this};
     Utils::BoolAspect m_showDebugButton{this};
     Utils::BoolAspect m_showBuildButton{this};

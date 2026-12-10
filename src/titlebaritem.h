@@ -11,6 +11,7 @@ namespace CSD {
 enum class TitleBarItem {
     CaptionIcon,
     WindowTitle,
+    TargetSelector,
     RunButton,
     DebugButton,
     BuildButton,

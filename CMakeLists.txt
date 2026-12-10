@@ -53,6 +53,7 @@ add_qtc_plugin(CSDPlugin
     src/captionbuttonstyle.h
     src/titlebaritem.h
     src/csdtitlebar.cpp src/csdtitlebar.h
+    src/csdtargetselector.cpp src/csdtargetselector.h
     src/csdtitlebarbutton.cpp src/csdtitlebarbutton.h
     src/linuxcsd.cpp src/linuxcsd.h
     ${CSD_PLATFORM_SOURCES}

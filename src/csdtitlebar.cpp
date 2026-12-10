@@ -1,6 +1,7 @@
 #include "csdtitlebar.h"
 
 #include "csdsettings.h"
+#include "csdtargetselector.h"
 #include "csdtitlebarbutton.h"
 #include "csdtr.h"
 
@@ -178,6 +179,16 @@ TitleBar::TitleBar(CaptionButtonStyle captionButtonStyle,
     this->m_horizontalLayout->addWidget(this->m_titleLabel, 1, Qt::AlignBottom);
     this->m_titleLabel->installEventFilter(this);
     this->updateWindowTitle();
+
+    // The current target (kit) selector.
+    this->m_targetSelector = new TargetSelector(this);
+    this->m_horizontalLayout->addWidget(this->m_targetSelector, 0, Qt::AlignBottom);
+
+    // Spacing between the target selector and the run button; hidden with it.
+    auto *targetSelectorSpacing = new QWidget(this);
+    targetSelectorSpacing->setFixedWidth(8);
+    this->m_targetSelectorSpacing = targetSelectorSpacing;
+    this->m_horizontalLayout->addWidget(targetSelectorSpacing);
 
     Core::Command *commandRun =
         Core::ActionManager::command("ProjectExplorer.Run");
@@ -802,6 +813,7 @@ void TitleBar::updateBarColors() {
         separatorLine->setStyleSheet(separatorStyle);
 
     this->applyIconColors();
+    // setActive() below pushes the colors to the target selector as well.
     this->setActive(this->m_active);
 }
 
@@ -822,6 +834,9 @@ void TitleBar::setActive(bool active) {
                                               .arg(this->titleTextColor(active)
                                                        .name(QColor::HexArgb)));
     }
+    if (this->m_targetSelector)
+        this->m_targetSelector->updateColors(this->titleTextColor(active),
+                                             this->m_hoverColor);
 
     auto iconsPaths =
         Internal::captionIconPathsForState(this->m_active,
@@ -986,6 +1001,13 @@ void TitleBar::applyItemVisibility() {
     this->m_buttonDebug->setVisible(showDebug);
     this->m_buttonBuild->setVisible(showBuild);
     this->m_buttonMenu->setVisible(showMenu);
+    if (this->m_targetSelector) {
+        const bool showTargetSelector =
+            settings->isItemVisible(TitleBarItem::TargetSelector);
+        this->m_targetSelector->setVisible(showTargetSelector);
+        if (this->m_targetSelectorSpacing)
+            this->m_targetSelectorSpacing->setVisible(showTargetSelector);
+    }
 
     this->m_buttonModeWelcome->setVisible(showModeWelcome);
     this->m_buttonModeEdit->setVisible(showModeEdit);
